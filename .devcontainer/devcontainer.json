@@ -1,0 +1,29 @@
+{
+  "name": "ROS2 Jazzy & PyTorch (A500/WSL)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "args": {
+        "BUILDKIT_INLINE_CACHE": "0"
+    }
+  },
+  "runArgs": [
+    "--gpus", "all",
+    "--network=host",
+    "--ipc=host",
+    "--security-opt=seccomp:unconfined"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-iot.vscode-ros",
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "nvidia.nsight-vscode-edition"
+      ]
+    }
+  },
+  "remoteUser": "keqingli1129",
+  "postCreateCommand": "sudo rosdep update"
+}
